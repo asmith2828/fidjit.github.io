@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>No Recommendations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #000000;
+      color: #eee;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-weight: 800;
+      font-size: 2rem;
+      max-width: 700px;
+      color: #ff9a76;
+      text-shadow: 0 0 10px #ff6f61cc;
+      user-select: none;
+      margin-bottom: 3rem;
+    }
+
+    button {
+      max-width: 260px;
+      width: auto;
+      padding: 20px 32px;
+      margin: 0.5rem 0;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #ff6f61, #ffd86f, #ff9a76);
+      color: #330000;
+      font-size: 1.6rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-shadow: 0 0 6px #ff9a76bb;
+      box-shadow: 0 0 20px #ff9a76aa;
+      letter-spacing: 0.05em;
+      user-select: none;
+      transition: box-shadow 0.35s ease;
+    }
+
+    button:hover {
+      box-shadow: 0 0 30px #ffd86fdd;
+      color: #330000;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sorry. We were unable to come up with recommendations related to this artist or genre.</h1>
+
+  <button onclick="window.location.href='/artist_input'">Create Another</button>
+</body>
+</html>
+

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Discover Your Playlist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #000000;
+      color: #eee;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 0 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-weight: 800;
+      font-size: 3rem;
+      margin-top: 0.5rem; /* Reduced margin from top */
+      margin-bottom: 3rem;
+      color: #ff9a76;
+      text-shadow: 0 0 10px #ff6f61cc;
+      user-select: none;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #ff9a76;
+      font-size: 1.1rem;
+      letter-spacing: 0.03em;
+      user-select: none;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      max-width: 600px;
+      padding: 24px 28px;
+      margin-bottom: 2.5rem;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #ff9a76 0%, #ffd86f 40%, #ff5f76 100%);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #1a0000;
+      box-shadow: inset 0 0 5px rgba(0, 0, 0, 0);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    input[type="text"]::placeholder {
+      color: #3a0000cc;
+      font-weight: 400;
+      font-size: 1.4rem;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      background: linear-gradient(145deg, #ffce91 0%, #fff076 50%, #ff6f91 100%);
+      box-shadow: 0 0 25px #ffd86fdd, inset 0 0 15px #fffec788;
+      color: #400000;
+    }
+
+    .slider-container {
+      width: 100%;
+      max-width: 600px;
+      margin-bottom: 3rem;
+      text-align: center;
+      user-select: none;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      color: #ffb88f;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    input[type="range"] {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      width: 100%;
+      height: 12px;
+      background: linear-gradient(to right, #ff6f61, #ffd86f, #ff9a76);
+      border-radius: 10px;
+      outline: none;
+      margin-top: 0.8rem;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      background: #fff1d6;
+      border-radius: 50%;
+      border: 3px solid #ff9a76;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ffb94d;
+      transition: box-shadow 0.2s ease;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      background: #fff1d6;
+      border-radius: 50%;
+      border: 3px solid #ff9a76;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ffb94d;
+    }
+
+    button[type="submit"] {
+      max-width: 600px;
+      width: 100%;
+      padding: 20px 0;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #ff6f61, #ffd86f, #ff9a76);
+      color: #330000;
+      font-size: 1.6rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-shadow: 0 0 6px #ff9a76bb;
+      box-shadow: 0 0 20px #ff9a76aa;
+      letter-spacing: 0.05em;
+      user-select: none;
+      transition: box-shadow 0.35s ease;
+    }
+
+    button[type="submit"]:hover {
+      box-shadow: 0 0 30px #ffd86fdd;
+      color: #330000;
+    }
+
+    form {
+      width: 100%;
+      max-width: 620px;
+    }
+
+    /* Loading overlay with larger 3-dot animation */
+    #loadingOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.95);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    #loadingOverlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .dots {
+      display: flex;
+      gap: 18px;
+    }
+
+    .dot {
+      width: 24px;
+      height: 24px;
+      background: #ffb94d;
+      border-radius: 50%;
+      animation: bounce 1.4s infinite ease-in-out both;
+    }
+
+    .dot:nth-child(1) {
+      animation-delay: -0.32s;
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: -0.16s;
+    }
+
+    .dot:nth-child(3) {
+      animation-delay: 0;
+    }
+
+    @keyframes bounce {
+      0%, 80%, 100% {
+        transform: scale(0);
+      } 
+      40% {
+        transform: scale(1);
+      }
+    }
+
+    /* Hidden input for slider submission */
+    #mainstreamInput {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Discover Your Playlist</h1>
+
+  <form method="post" id="playlistForm" autocomplete="off">
+    <label for="search_query">Enter the name of an artist or genre:</label>
+    <input
+      type="text"
+      id="search_query"
+      name="search_query"
+      placeholder="e.g. The Beatles"
+      required
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
+    />
+
+    <label>How mainstream do you want your playlist to be?</label>
+    <div class="slider-container">
+      <input type="range" id="mainstreamSlider" min="1" max="5" step="1" value="3" />
+      <div class="slider-labels">
+        <span>Underground</span>
+        <span>Mainstream</span>
+      </div>
+    </div>
+
+    <input type="hidden" name="message" id="mainstreamInput" value="3" />
+
+    <button type="submit">Create</button>
+  </form>
+
+  <div id="loadingOverlay">
+    <div class="dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('playlistForm');
+    const slider = document.getElementById('mainstreamSlider');
+    const hiddenInput = document.getElementById('mainstreamInput');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+
+    slider.addEventListener('input', () => {
+      hiddenInput.value = slider.value;
+    });
+
+    form.addEventListener('submit', () => {
+      loadingOverlay.classList.add('active');
+    });
+  </script>
+</body>
+</html>

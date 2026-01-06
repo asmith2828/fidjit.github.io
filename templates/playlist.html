@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Playlist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #000000;
+      color: #eee;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      overflow-y: auto;
+      text-align: center;
+    }
+
+    input[type="text"].title-input {
+      font-size: 1.6rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: none;
+      margin: 0 auto 2rem;
+      width: 100%;
+      max-width: 650px;
+      background: linear-gradient(145deg, #ff9a76, #ffd86f, #ff5f76);
+      color: #1a0000;
+      transition: box-shadow 0.3s ease;
+      display: block;
+      position: relative;
+    }
+
+    input[type="text"].title-input:focus {
+      outline: none;
+      box-shadow: 0 0 20px #ffd86faa, inset 0 0 10px #fffec777;
+    }
+
+    .playlist {
+      max-width: 750px;
+      width: 100%;
+      margin: 0 auto 2rem;
+      padding: 0 12px;
+      overflow-y: auto;
+      max-height: 360px;
+      text-align: left;
+      border-radius: 10px;
+    }
+
+    .playlist-item {
+      list-style: none;
+      margin: 10px 0;
+      padding: 14px 22px;
+      border-radius: 10px;
+      color: #1a0000;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-shadow: 0 0 4px #00000033;
+      transition: box-shadow 0.3s ease, outline 0.3s ease, transform 0.3s ease;
+      background-size: 300% 300%;
+    }
+
+    .playlist-item:hover {
+      outline: 2px solid #ffd86f;
+      box-shadow: 0 0 10px #ffd86f88;
+      transform: scale(1.01);
+    }
+
+    /* 🎨 Sunset color gradients */
+    .gradient-sunset-1 {
+      background: linear-gradient(to right, #ff6f61, #ff9966);
+    }
+
+    .gradient-sunset-2 {
+      background: linear-gradient(to right, #ff9a76, #ffd86f);
+    }
+
+    .gradient-sunset-3 {
+      background: linear-gradient(to right, #ff5f6d, #ffc371);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: auto;
+      margin-bottom: 2rem;
+    }
+
+    .buttons button {
+      padding: 14px 24px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #ff6f61, #ffd86f, #ff9a76);
+      color: #330000;
+      box-shadow: 0 0 15px #ff9a7699;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .buttons button:hover {
+      background: linear-gradient(90deg, #ff9477, #ffe88f, #ffb1a0);
+      box-shadow: 0 0 25px #ffd86faa;
+    }
+
+    .title-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+      max-width: 650px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      gap: 8px;
+    }
+
+    .pencil-icon {
+      width: 24px;
+      height: 24px;
+      fill: #ffd86f;
+      display: inline-block;
+      user-select: none;
+      flex-shrink: 0;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <form action="/create_playlist_on_app" method="POST">
+    <div class="title-container">
+      <input
+        type="text"
+        class="title-input"
+        id="playlistTitle"
+        name="playlist_title"
+        value="Your {{ artist_name }} playlist"
+      />
+      <svg class="pencil-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM21.41 6.34c.38-.38.38-1.02 0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+      </svg>
+    </div>
+
+    <p style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #ccc;">▼ Scroll to see more tracks ▼</p>
+
+    <ul class="playlist">
+      {% for item in playlist_readable %}
+        <li class="playlist-item gradient-sunset-{{ [1, 2, 3] | random }}">
+          {{ loop.index }}. {{ item }}
+        </li>
+      {% endfor %}
+    </ul>
+
+    <div class="buttons">
+      <button type="button" onclick="window.location.href='/artist_input'">Create Another</button>
+      <button type="submit">Create in Spotify</button>
+    </div>
+  </form>
+
+</body>
+</html>

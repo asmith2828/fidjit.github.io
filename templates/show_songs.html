@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Artist Submissions</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            padding: 2em;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+        .card {
+            background-color: white;
+            padding: 1.5em;
+            border-radius: 8px;
+            margin-bottom: 1em;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .artist-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .message {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎶 Submitted Artists</h1>
+
+        {% for item in results %}
+            <div class="card">
+                <p class="artist-name">{{ item.artist }}</p>
+                <p class="message">{{ item.message }}</p>
+            </div>
+        {% else %}
+            <p>No artist submissions found.</p>
+        {% endfor %}
+
+        <div style="text-align: center; margin-top: 2em;">
+            <a href="{{ url_for('artist_input') }}">⬅️ Submit Another Artist</a>
+        </div>
+    </div>
+</body>
+</html>
